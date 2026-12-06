@@ -104,18 +104,19 @@ h1 { margin: 0; font-weight: 800; font-size: clamp(44px, 6.2vw, 80px); line-heig
 .intro { opacity: 0; transform: translateY(24px); animation: rise .9s var(--ease) forwards; animation-delay: var(--d, 0ms); }
 @keyframes rise { to { opacity: 1; transform: none; } }
 
-.portrait-col { flex: 1 1 320px; display: flex; justify-content: center; }
+.portrait-col { flex: 1 1 320px; display: flex; justify-content: center; padding-left: 24px; }
 .portrait-wrap { position: relative; width: min(380px, 100%); transition: transform .3s var(--ease); transform-style: preserve-3d; }
 .portrait { position: relative; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; background: #E8ECF3; box-shadow: 0 30px 60px rgba(0,0,0,.35); animation: float 7s ease-in-out infinite; }
 .portrait img { width: 100%; height: 100%; object-fit: cover; }
-.ring { position: absolute; inset: -14px; border-radius: 30px; background: conic-gradient(from 0deg, var(--accent), transparent 30%, #3E7FB8 55%, transparent 75%, var(--accent)); animation: spin 10s linear infinite; z-index: -1; filter: blur(2px); opacity: .9; }
-.ring::after { content: ""; position: absolute; inset: 3px; border-radius: 27px; background: var(--navy); }
+.ring { position: absolute; inset: -8px; border-radius: 28px; overflow: hidden; z-index: -1; }
+.ring::before { content: ""; position: absolute; inset: -60%; background: conic-gradient(from 0deg, var(--accent), transparent 25%, #3E7FB8 50%, transparent 75%, var(--accent)); animation: spin 8s linear infinite; }
+.ring::after { content: ""; position: absolute; inset: 4px; border-radius: 24px; background: var(--navy); }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 .badge { position: absolute; display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-radius: 14px; background: rgba(255,255,255,.95); color: var(--ink); box-shadow: 0 16px 34px rgba(0,0,0,.22); font-size: 13px; animation: float 6s ease-in-out infinite; }
 .badge strong { font-family: Sora, sans-serif; color: var(--navy); font-size: 16px; }
 .badge span { color: var(--body); }
-.badge-a { left: -34px; bottom: 56px; animation-delay: -2s; }
+.badge-a { left: -20px; bottom: 56px; animation-delay: -2s; }
 .badge-b { right: -26px; top: 40px; animation-delay: -4s; }
 .scroll-cue { position: absolute; left: 50%; bottom: 28px; width: 26px; height: 42px; margin-left: -13px; border: 2px solid rgba(255,255,255,.4); border-radius: 14px; }
 .scroll-cue span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--accent); animation: cue 1.8s ease-in-out infinite; }
@@ -253,7 +254,7 @@ footer { background: var(--navy-deep); color: #AFC0D2; padding: 44px 5%; }
 .to-top:hover { transform: translateY(-3px); }
 
 /* Responsive */
-@media (max-width: 860px) {
+@media (max-width: 1100px) {
   .menu-toggle { display: inline-flex; }
   .links { position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 5% 20px; background: var(--navy-deep); box-shadow: 0 20px 30px rgba(0,0,0,.25); clip-path: inset(0 0 100% 0); transition: clip-path .4s var(--ease); }
   .links.open { clip-path: inset(0 0 0 0); }
