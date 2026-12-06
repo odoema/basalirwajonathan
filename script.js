@@ -166,3 +166,71 @@
   var yr = document.getElementById('year');
   if (yr) yr.textContent = new Date().getFullYear();
 })();
+
+/* Clickable cards with detail panel */
+(function () {
+  var modal = document.querySelector('.modal');
+  if (!modal) return;
+  var body = modal.querySelector('.modal-body');
+  var enquire = modal.querySelector('.modal-enquire');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lastFocus = null, currentService = '';
+  var arrow = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+  function openDetail(id) {
+    var tpl = document.getElementById('d-' + id);
+    if (!tpl) return;
+    lastFocus = document.activeElement;
+    body.innerHTML = '';
+    body.appendChild(tpl.content.cloneNode(true));
+    currentService = tpl.getAttribute('data-service') || '';
+    modal.hidden = false;
+    requestAnimationFrame(function () { modal.classList.add('open'); });
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('.modal-panel').scrollTop = 0;
+    modal.querySelector('.modal-close').focus();
+  }
+  function closeDetail() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(function () { modal.hidden = true; }, reduce ? 0 : 260);
+    if (lastFocus) lastFocus.focus();
+  }
+
+  document.querySelectorAll('[data-detail]').forEach(function (card) {
+    var id = card.getAttribute('data-detail');
+    var isPkg = card.classList.contains('pkg');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'more';
+    btn.innerHTML = (isPkg ? 'See what’s included ' : 'View services &amp; fees ') + arrow;
+    var enquireLink = card.querySelector('a.btn');
+    if (enquireLink) card.insertBefore(btn, enquireLink); else card.appendChild(btn);
+    btn.addEventListener('click', function (e) { e.stopPropagation(); openDetail(id); });
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a, button')) return;
+      openDetail(id);
+    });
+  });
+
+  modal.querySelector('.modal-close').addEventListener('click', closeDetail);
+  modal.querySelector('.modal-dismiss').addEventListener('click', closeDetail);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeDetail(); });
+  modal.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeDetail();
+    if (e.key === 'Tab') {
+      var f = modal.querySelectorAll('a[href], button:not([disabled])');
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  enquire.addEventListener('click', function () {
+    closeDetail();
+    var sel = document.querySelector('#enquiry select[name="service"]');
+    if (sel && currentService) {
+      var txt = document.createElement('textarea'); txt.innerHTML = currentService;
+      Array.prototype.forEach.call(sel.options, function (o) { if (o.text === txt.value) sel.value = o.value; });
+    }
+  });
+})();
